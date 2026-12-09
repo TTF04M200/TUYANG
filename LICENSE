@@ -16,7 +16,7 @@ Repository: https://github.com/TTF04M200/TUYANG
 2. 条件（须遵守以下条款）：
    - 署名（Attribution / BY）：您必须给出适当的署名（保留原作者「三千繁华」、QQ 与本仓库链接），提供指向本许可协议的链接，同时标明是否对原始作品作了修改。
    - 非商业性使用（NonCommercial / NC）：您不得将本作品及其衍生作品用于任何商业目的（包括但不限于直接售卖、付费打包分发、收费课程捆绑销售、商业 SaaS/中转站捆绑售卖等）。
-   - 相同方式共享（ShareAlike / SA）：如果您再混合、转换或者基于本作品进行创作，您必须基于与原先许可协议相同的许可协议（CC BY-NC-SA 4.0）分发您的贡献作品。
+   - 修改必须公开源码（Copyleft / ShareAlike / SA）：如果您对本项目进行了任何修改、二次开发或打包分发（包括但不限于分发 `.ccx`、绿色文件夹、编译产物或整合包），**您必须同步公开修改后的完整、可编译的对应源代码**，并继续基于本相同许可协议（CC BY-NC-SA 4.0 + 本源码公开条款）分发，不得闭源分发。
    - 没有附加限制：您不得适用法律术语或者技术措施从而限制其他人做许可协议允许的事情。
 
 3. 免责声明：
@@ -65,9 +65,12 @@ Conditions:
     You modified the Licensed Material.
   - NonCommercial: You may not use the Licensed Material or Adapted
     Material for commercial purposes.
-  - ShareAlike: If You Share Adapted Material You produce, the Adapter's
-    License You apply must be a Creative Commons license with the same
-    License Elements (CC BY-NC-SA 4.0) or a BY-NC-SA Compatible License.
+  - ShareAlike & Mandatory Source Disclosure: If You modify, adapt, or
+    distribute Adapted Material (including compiled bundles such as
+    `.ccx` or portable builds), You MUST publicly disclose the complete,
+    corresponding source code of Your modifications and distribute it
+    under the same license terms (CC BY-NC-SA 4.0). Closed-source
+    distribution of modified versions is strictly prohibited.
 
 For the complete legal code, see:
 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
