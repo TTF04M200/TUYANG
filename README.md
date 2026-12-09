@@ -43,17 +43,17 @@
 
 ## 安装方式
 
-### 1. 免安装绿色版（推荐，`TuYang-Next-Portable.zip`）
+### 1. 免安装绿色版（推荐，`PS-TUYANG-Portable.zip`）
 
 解压后请先关闭 Photoshop，再按系统运行：
 
 - **Windows**：双击运行 `一键安装到PS.bat`（支持自动识别本机所有 Photoshop 安装位置，检测到多个版本时提供选择或全部安装；若提示权限不足请右键“以管理员身份运行”）。
 - **macOS**：双击运行 `一键安装到PS.command`（或在终端赋予执行权限后运行）。
-- **手动安装**：将 `TuYang-Next` 文件夹完整复制至 Photoshop 2025+ 的 `Plug-ins` 目录。
+- **手动安装**：将 `PS-TUYANG` 文件夹完整复制至 Photoshop 2025+ 的 `Plug-ins` 目录。
 
 ### 2. 标准 `.ccx` 安装包（正版 Creative Cloud 用户）
 
-直接双击 `TuYang-Next.ccx`，通过 Adobe Creative Cloud 自动安装。
+直接双击 `PS-TUYANG.ccx`，通过 Adobe Creative Cloud 自动安装。
 
 安装完成后重启 Photoshop，在顶部菜单 **增效工具 → TUYANG** 打开面板。
 

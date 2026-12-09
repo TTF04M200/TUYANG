@@ -15,7 +15,7 @@ import { zipSync, type Zippable } from 'fflate';
 const ROOT = resolve(process.cwd());
 const DIST_DIR = resolve(ROOT, 'dist');
 const RELEASE_DIR = resolve(ROOT, 'release');
-const PLUGIN_FOLDER_NAME = 'TuYang-Next';
+const PLUGIN_FOLDER_NAME = 'PS-TUYANG';
 const PORTABLE_DIR = resolve(RELEASE_DIR, `${PLUGIN_FOLDER_NAME}-Portable`);
 
 function buildWinInstallBat(): string {
@@ -144,6 +144,7 @@ function buildWinInstallBat(): string {
     `set "DEST_DIR=!TARGET_PLUGINS!\\${PLUGIN_FOLDER_NAME}"`,
     'echo.',
     'echo 正在清理旧版本并拷贝文件到 "!DEST_DIR!"',
+    'if exist "!TARGET_PLUGINS!\\TuYang-Next\\." rmdir /s /q "!TARGET_PLUGINS!\\TuYang-Next" >nul 2>&1',
     'if exist "!DEST_DIR!\\." rmdir /s /q "!DEST_DIR!"',
     'if exist "!DEST_DIR!" (',
     '  echo [失败] 无法清理旧版本。请关闭 Photoshop，并检查目录权限后重试。',
@@ -208,7 +209,7 @@ function buildMacInstallCommand(): string {
     '#!/bin/bash',
     'set -e',
     'SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"',
-    'SRC_DIR="$SCRIPT_DIR/TuYang-Next"',
+    `SRC_DIR="$SCRIPT_DIR/${PLUGIN_FOLDER_NAME}"`,
     'echo "============================================================"',
     'echo "  TUYANG (Photoshop 2025+ UXP) macOS 一键安装脚本"',
     'echo "============================================================"',
@@ -238,8 +239,8 @@ function buildMacInstallCommand(): string {
     '  echo "[错误] 目录不存在: $TARGET_PLUGINS"',
     '  exit 1',
     'fi',
-    'DEST_DIR="$TARGET_PLUGINS/TuYang-Next"',
-    'rm -rf "$DEST_DIR"',
+    `DEST_DIR="$TARGET_PLUGINS/${PLUGIN_FOLDER_NAME}"`,
+    'rm -rf "$TARGET_PLUGINS/TuYang-Next" "$DEST_DIR"',
     'cp -R "$SRC_DIR" "$DEST_DIR"',
     'echo "[成功] TUYANG 已安装至: $DEST_DIR"',
     'echo "请重启 Photoshop 2025+，在「增效工具」菜单中打开 TUYANG。"',
@@ -257,11 +258,11 @@ function buildReadmeTxt(version: string): string {
     '1. 请先保存工作并关闭 Photoshop。',
     '2. Windows 用户：双击运行「一键安装到PS.bat」（若提示权限不足请右键以管理员身份运行）。',
     '3. macOS 用户：双击运行「一键安装到PS.command」（或在终端执行 chmod +x 后运行）。',
-    '4. 手动安装：直接将 TuYang-Next 文件夹完整拷贝到 Photoshop 2025+ 的 Plug-ins 目录中。',
+    `4. 手动安装：直接将 ${PLUGIN_FOLDER_NAME} 文件夹完整拷贝到 Photoshop 2025+ 的 Plug-ins 目录中。`,
     '5. 重启 Photoshop，在顶部菜单「增效工具」→「TUYANG」打开面板。',
     '',
     '【正版 Creative Cloud 用户】',
-    '也可以直接双击同目录分发的 TuYang-Next.ccx 文件自动安装。',
+    `也可以直接双击同目录分发的 ${PLUGIN_FOLDER_NAME}.ccx 文件自动安装。`,
     '',
   ].join('\r\n');
 }
