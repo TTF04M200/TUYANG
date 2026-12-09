@@ -2,7 +2,14 @@
   "name": "tuyang-next",
   "version": "1.0.0-alpha.1",
   "private": true,
-  "description": "TuYang Next — Photoshop 2025+ Photography AI Retouching UXP Plugin (Phase 1 Core)",
+  "license": "CC-BY-NC-SA-4.0",
+  "author": "三千繁华 (QQ: 3083713610)",
+  "homepage": "https://github.com/TTF04M200/TUYANG",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TTF04M200/TUYANG.git"
+  },
+  "description": "TUYANG — Photoshop 2025+ UXP AI Retouching & Copilot Plugin",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n webview,host \"vite\" \"node scripts/dev-uxp.mjs\"",

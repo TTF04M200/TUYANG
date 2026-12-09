@@ -6,7 +6,7 @@ import { useConfigStore } from '@webview/store/useConfigStore';
 import { useWorkbenchStore } from '@webview/store/useWorkbenchStore';
 import { EndpointForm } from './components/EndpointForm';
 import { EndpointGroup } from './components/EndpointGroup';
-
+import { SettingsAboutCard } from './components/SettingsAboutCard';
 export type SettingsDrawerProps = Readonly<Record<string, never>>;
 
 type EditingGroup = 'image' | 'chat' | 'runninghub';
@@ -342,6 +342,7 @@ function SettingsDrawerContent({
               </p>
             )}
           </section>
+          <SettingsAboutCard />
         </div>
       </div>
     </div>
