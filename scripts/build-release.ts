@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import {
   cpSync,
   existsSync,
@@ -40,6 +41,8 @@ function buildWinInstallBat(): string {
     'title TUYANG - Photoshop 2025+ 一键绿色安装',
     'echo ============================================================',
     'echo   TUYANG (Photoshop 2025+ UXP) 免安装绿色目录部署脚本',
+    'echo   作者: 三千繁华 ^| QQ: 3083713610 ^| CC BY-NC-SA 4.0 (禁止商用)',
+    'echo   GitHub: https://github.com/TTF04M200/TUYANG',
     'echo ============================================================',
     'echo.',
     'set "SRC_DIR=%~dp0' + PLUGIN_FOLDER_NAME + '"',
@@ -247,6 +250,8 @@ function buildMacInstallCommand(): string {
 function buildReadmeTxt(version: string): string {
   return [
     `TUYANG v${version} — Photoshop 2025+ 免安装绿色版`,
+    '作者：三千繁华 | QQ：3083713610 | GitHub：https://github.com/TTF04M200/TUYANG',
+    '许可协议：CC BY-NC-SA 4.0（允许学习与修改，保留署名，严禁商用）',
     '',
     '【安装方法】',
     '1. 请先保存工作并关闭 Photoshop。',

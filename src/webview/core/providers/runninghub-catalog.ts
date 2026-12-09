@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 export const RUNNINGHUB_STANDARD_IMAGE_MODELS: ReadonlyArray<string> = [
   'rhart-image-n-g31-flash-official/image-to-image',
   'rhart-image-n-pro-official/edit',

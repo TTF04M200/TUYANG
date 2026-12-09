@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import type { CapturePayload, Phase1MockConfig, RectBounds } from '@core/types';
 import { clamp, createCanvas, decodeImage, getContext, pngBase64 } from './canvas-utils';
 

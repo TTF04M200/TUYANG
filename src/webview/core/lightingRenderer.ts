@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import { renderLightingSpherePixels, SPHERE_CENTER_Y, SPHERE_RADIUS, sphericalToVector } from '@core/lighting/math';
 import { LIGHT_ROLES, type LightingRigState, type LightRole, type LightSource } from '@core/lighting/types';
 import { createCanvas, getContext, pngBase64 } from './canvas-utils';

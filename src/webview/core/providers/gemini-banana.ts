@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import { stripBase64DataUrlPrefix } from '@core/base64';
 import { getModelCapability, resolveEffectiveAspectRatio } from '@core/model-registry';
 import type { ImageEditProvider, ImageEditRequest, ImageEditResult } from '@core/types';

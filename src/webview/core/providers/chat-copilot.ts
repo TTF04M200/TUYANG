@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import { stripBase64DataUrlPrefix } from '@core/base64';
 import { IMAGE_PROTOCOL_LIST, isImageProviderProtocol } from '@core/model-registry';
 import type {
@@ -16,7 +17,6 @@ export const COPILOT_SYSTEM_PROMPT = [
   '"enableColorFix":true,"preserveHighFreqTexture":false}。',
   '枚举字段仅填其一，提示词须明确修改目标与需要保留的主体特征。',
 ].join('\n');
-
 type JsonObject = Record<string, unknown>;
 
 const isObject = (value: unknown): value is JsonObject =>

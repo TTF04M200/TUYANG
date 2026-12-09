@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import { base64ToBytes, bytesToBase64, stripBase64DataUrlPrefix } from '@core/base64';
 import type { HttpProxyRequest, HttpProxyResponse, ResolutionTier } from '@core/types';
 import { hostRpc, isUxpHostConnected } from '../rpc-client';

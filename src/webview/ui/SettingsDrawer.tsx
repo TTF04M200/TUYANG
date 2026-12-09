@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import { DEFAULT_COLOR_FIX_RESOLUTIONS } from '@core/defaults';
 import type { EndpointProfile } from '@core/types';
@@ -8,7 +9,6 @@ import { EndpointForm } from './components/EndpointForm';
 import { EndpointGroup } from './components/EndpointGroup';
 import { SettingsAboutCard } from './components/SettingsAboutCard';
 export type SettingsDrawerProps = Readonly<Record<string, never>>;
-
 type EditingGroup = 'image' | 'chat' | 'runninghub';
 
 type Editing = {

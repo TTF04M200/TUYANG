@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG
 // TuYang Next — Authoritative Shared Type Contracts (Phase 1 + Phase 2)
 // Pure TypeScript only: zero React, DOM, Zustand, or UXP runtime imports.
 import type { BuiltInPresetCategory, CustomPresetCategory, PresetItem } from './preset-types';
