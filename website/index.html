@@ -1,0 +1,170 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 | Copyright (c) 2026 三千繁华 (QQ: 3083713610) | https://github.com/TTF04M200/TUYANG -->
+<!doctype html>
+<html lang="zh-CN" data-theme="industrial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TUYANG 是专为 Photoshop 2025+ 打造的摄影级无损 AI 修图工作台。">
+  <title>TUYANG · Photoshop 摄影 AI 修图工作台</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-layout">
+      <a class="brand" href="#top"><img src="./assets/icon.png" width="32" height="32" alt=""> TUYANG</a>
+      <span class="host mono"><i></i> PS 2025+ · UXP v5</span>
+      <nav aria-label="主导航">
+        <a href="#features">特性</a><a href="#models">模型</a><a href="#install">下载安装</a><a href="#api">API 配置</a><a href="#license">协议</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme" type="button" aria-label="纯净暗灰" aria-pressed="false">主题 · <span>轻工业</span></button>
+        <a class="button" href="https://github.com/TTF04M200/TUYANG">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow mono"><span></span> PHOTOSHOP / UXP PLUGIN</p>
+        <h1 id="hero-title">专为 Photoshop 2025+ 打造的摄影级无损 AI 修图工作台</h1>
+        <p class="lede">在 Photoshop 里完成选区生成、多图审片和重打光，让 AI 结果顺着原片的色彩与纹理回到画布。</p>
+        <ul class="tags" aria-label="核心技术"><li>CIE Lab ColorFix 零接缝</li><li>单步 <kbd>Ctrl+Z</kbd> 无损回贴</li><li>BYOK 零商业绑定</li></ul>
+        <div class="downloads">
+          <a class="button primary" href="https://github.com/TTF04M200/TUYANG/releases/latest/download/PS-TUYANG-Portable.zip">下载绿色版 <small class="mono">PS-TUYANG-Portable.zip</small></a>
+          <a class="button" href="https://github.com/TTF04M200/TUYANG/releases/latest/download/PS-TUYANG.ccx">下载标准包 <small class="mono">PS-TUYANG.ccx</small></a>
+        </div>
+        <p class="release mono"><span id="version">v1.0.0</span> · Windows / macOS · 免费开源（非商用）</p>
+      </div>
+      <div class="preview-stage">
+        <div class="stage-caption mono"><span>插件面板预览</span><span>340 PX / 交互演示</span></div>
+        <div class="plugin card ticks">
+          <div class="plugin-header"><span class="brand"><img src="./assets/icon.png" width="22" height="22" alt=""> TUYANG</span><span class="host"><i></i> Photoshop</span></div>
+          <div class="tabs" data-tabs aria-label="插件面板">
+            <button id="preview-gen-tab" aria-controls="preview-gen">生成</button>
+            <button id="preview-chat-tab" aria-controls="preview-chat">对话</button>
+            <button id="preview-tools-tab" aria-controls="preview-tools">工具</button>
+          </div>
+          <div class="plugin-body">
+            <div id="preview-gen">
+              <label class="field">模型<select><option>Nano Banana 3</option><option>Seedream 5.5</option><option>Qwen Image</option><option>GPT Image</option></select></label>
+              <div class="fields">
+                <label class="field">画幅<select class="mono"><option>AUTO</option><option>16:9</option><option>21:9</option></select></label>
+                <label class="field">分辨率<select class="mono"><option>2K</option><option>8K</option></select></label>
+              </div>
+              <label class="field">提示词<textarea id="prompt" rows="2" placeholder="描述你希望调整的区域与光线"></textarea></label>
+              <div class="field">参考图
+                <div class="slots">
+                  <label class="slot"><input type="file" accept="image/*" aria-label="参考图 1"><span aria-hidden="true">＋</span></label>
+                  <label class="slot"><input type="file" accept="image/*" aria-label="参考图 2"><span aria-hidden="true">＋</span></label>
+                  <label class="slot"><input type="file" accept="image/*" aria-label="参考图 3"><span aria-hidden="true">＋</span></label>
+                </div>
+              </div>
+              <div class="panel-note mono">ColorFix · CIE Lab <span>选区回贴</span></div>
+            </div>
+            <div id="preview-chat">
+              <p class="panel-title">AI 副驾驶</p>
+              <p>一次审阅最多 <strong class="mono">10</strong> 张参考图，对比光影、色调和构图。</p>
+              <div class="contact-sheet" aria-label="10 个审片槽位"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span></div>
+              <div class="sample-plan"><strong>示例方案 · 柔化主体侧光</strong><p id="sample-prompt">柔化主体侧光，保留皮肤纹理和背景亮度。</p><button id="dispatch" class="button">一键派发到生成 ↗</button></div>
+            </div>
+            <div id="preview-tools">
+              <p class="panel-title">3D 重打光</p>
+              <canvas id="relight" width="600" height="240" role="img" aria-label="球体光照预览">球体光照预览</canvas>
+              <label class="slider">方位 <input id="azimuth" type="range" min="-90" max="90" value="-40"><output class="mono" for="azimuth">−40°</output></label>
+              <label class="slider">高度 <input id="elevation" type="range" min="-60" max="80" value="35"><output class="mono" for="elevation">35°</output></label>
+              <div class="panel-note">RunningHub 云端流 <span>提交 → 轮询 → 回贴</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="features">
+      <div class="wrap">
+        <div class="chapter-heading"><span class="index">01</span><h2>核心特性与无损内核</h2></div>
+        <div class="feature-grid">
+          <article class="card ticks"><span class="instrument mono">ΔE / CIE LAB</span><h3>选区外扩与 ColorFix</h3><p>在采图时保留选区周围的画面上下文，回贴时在 CIE Lab 色彩空间校正生成区域与原片的交界。</p></article>
+          <article class="card ticks"><span class="instrument mono">HF / LF</span><h3>保留纹理，单步撤回</h3><p>分别处理高频细节和低频色调，保住纹理与过渡。一次回贴对应一个历史步骤，<kbd>Ctrl+Z</kbd> 即可撤销。</p></article>
+          <article class="card ticks"><span class="instrument mono">3D / LIGHT</span><h3>重打光工作台</h3><p>交互调整光源方向和高度，预览明暗关系，再接入云端工作流完成精修。</p></article>
+          <article class="card ticks"><span class="instrument mono">VISION / 10</span><h3>AI 副驾驶多图审片</h3><p>同时查看最多 10 张图，围绕色彩、构图和光影给出修图方案，方案卡可一键派发到生成页。</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="models">
+      <div class="wrap">
+        <div class="chapter-heading"><span class="index">02</span><h2 id="models-title">全模型矩阵与效率细节</h2></div>
+        <div class="model-table">
+          <table aria-labelledby="models-title">
+            <thead><tr><th scope="col">模型 / 接入方式</th><th scope="col">能力</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nano Banana 3</th><td><span class="mono">8K / 14</span> 图 · 思考深度 · 硬蒙版 · 联网 · 视觉通道</td></tr>
+              <tr><th scope="row">Seedream <span class="mono">5.0 / 5.5</span></th><td>透明背景 · 最多 <span class="mono">10</span> 图</td></tr>
+              <tr><th scope="row">Qwen Image</th><td>DashScope 原生接口 · 扩词 · 负向词</td></tr>
+              <tr><th scope="row">GPT Image</th><td>图像生成与编辑</td></tr>
+              <tr><th scope="row">RunningHub OpenAPI <span class="mono">v2</span></th><td>云端工作流 · 超分与精修</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="highlights"><li><strong>智能 AUTO 画幅</strong><span>按选区精准匹配 <b class="mono">16:9 / 21:9</b> 等画幅</span></li><li><strong>双击模型名改别名</strong><span>按项目习惯命名常用模型</span></li><li><strong>完整 AI 请求日志</strong><span>回看请求与任务状态，定位失败原因</span></li></ul>
+      </div>
+    </section>
+    <section class="chapter" id="install">
+      <div class="wrap">
+        <div class="chapter-heading"><span class="index">03</span><h2>下载与安装</h2></div>
+        <div class="install-grid">
+          <article class="card ticks"><span class="instrument">推荐 · Windows / macOS</span><h3>绿色版</h3><p>Windows 的 <code>一键安装到PS.bat</code> 会自动识别本机 Photoshop 安装位置，可从多版本列表选择，也可全部安装。</p><a class="button primary mono" href="https://github.com/TTF04M200/TUYANG/releases/latest/download/PS-TUYANG-Portable.zip">下载 PS-TUYANG-Portable.zip</a></article>
+          <article class="card ticks"><span class="instrument">Adobe Creative Cloud</span><h3>CCX 标准安装包</h3><p>通过 Creative Cloud 安装标准 UXP 插件包，安装完成后从 Photoshop 的「增效工具」菜单打开。</p><a class="button mono" href="https://github.com/TTF04M200/TUYANG/releases/latest/download/PS-TUYANG.ccx">下载 PS-TUYANG.ccx</a></article>
+        </div>
+        <div class="guide card">
+          <div class="tabs" data-tabs aria-label="安装步骤">
+            <button id="win-tab" aria-controls="install-win">Windows 绿色版</button><button id="mac-tab" aria-controls="install-mac">macOS 绿色版</button><button id="ccx-tab" aria-controls="install-ccx">CCX 安装包</button>
+          </div>
+          <ol id="install-win"><li>退出 Photoshop，完整解压绿色版 ZIP。</li><li>运行 <code>一键安装到PS.bat</code>，按提示选择要安装的 Photoshop 版本，或选择全部安装。</li><li>启动对应版本的 Photoshop，从「增效工具」菜单打开 TUYANG。</li></ol>
+          <ol id="install-mac"><li>退出 Photoshop，完整解压绿色版 ZIP。</li><li>打开包内的 macOS 安装脚本，按提示安装到所用的 Photoshop。</li><li>重新启动 Photoshop，从「增效工具」菜单打开 TUYANG。</li></ol>
+          <ol id="install-ccx"><li>安装并登录 Adobe Creative Cloud 桌面应用。</li><li>双击 <code>PS-TUYANG.ccx</code>，按 Creative Cloud 提示完成安装。</li><li>在 Photoshop 2025+ 的「增效工具」菜单打开 TUYANG。</li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="api">
+      <div class="wrap">
+        <div class="chapter-heading"><span class="index">04</span><h2>BYOK API 配置指南</h2></div>
+        <p class="section-intro">在插件设置里使用自己的 API Key，按服务商选择协议、地址和模型。配置支持一键导入 / 导出 JSON，备份文件请妥善保管。</p>
+        <div class="guide card">
+          <div class="tabs" data-tabs aria-label="API 配置类别">
+            <button id="image-api-tab" aria-controls="image-api">生图 API</button><button id="chat-api-tab" aria-controls="chat-api">对话 API</button><button id="cloud-api-tab" aria-controls="cloud-api">RunningHub</button>
+          </div>
+          <div class="api-panel" id="image-api">
+            <p>填写服务商签发的 <strong>API Key</strong>、对应协议的 <strong>Base URL</strong> 和服务商提供的 <strong>模型 ID</strong>。</p>
+            <div class="endpoint"><span>Google · Nano Banana / Gemini</span><code id="image-gemini">https://generativelanguage.googleapis.com</code><button data-copy="image-gemini">复制</button></div>
+            <div class="endpoint"><span>OpenAI · GPT Image</span><code id="image-openai">https://api.openai.com/v1</code><button data-copy="image-openai">复制</button></div>
+            <div class="endpoint"><span>阿里云 · DashScope 原生</span><code id="image-qwen">https://dashscope.aliyuncs.com/api/v1</code><button data-copy="image-qwen">复制</button></div>
+            <div class="endpoint"><span>火山方舟 · Seedream</span><code id="image-ark">https://ark.cn-beijing.volces.com/api/v3</code><button data-copy="image-ark">复制</button></div>
+          </div>
+          <div class="api-panel" id="chat-api">
+            <p>填写 <strong>API Key</strong>、<strong>Base URL</strong> 和 <strong>模型 ID</strong>。多图审片需选用支持图像输入的对话模型。</p>
+            <div class="endpoint"><span>OpenAI</span><code id="chat-openai">https://api.openai.com/v1</code><button data-copy="chat-openai">复制</button></div>
+            <div class="endpoint"><span>阿里云 · OpenAI 兼容（中国内地）</span><code id="chat-qwen">https://dashscope.aliyuncs.com/compatible-mode/v1</code><button data-copy="chat-qwen">复制</button></div>
+          </div>
+          <div class="api-panel" id="cloud-api">
+            <p>选择与账户一致的站点，填写 <strong>API Key</strong> 和工作流的 <strong>WebApp ID</strong>，按工作流配置输入映射。</p>
+            <div class="endpoint"><span>国内站</span><code id="cloud-cn">https://www.runninghub.cn</code><button data-copy="cloud-cn">复制</button></div>
+            <div class="endpoint"><span>国际站</span><code id="cloud-global">https://www.runninghub.ai</code><button data-copy="cloud-global">复制</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="chapter" id="license">
+    <div class="wrap">
+      <div class="chapter-heading"><span class="index">05</span><h2>作者信息与开源协议</h2></div>
+      <div class="footer-grid">
+        <address class="card"><strong>三千繁华</strong><p>QQ <span class="mono" id="author-qq">3083713610</span> <button data-copy="author-qq">复制</button></p><a class="mono" href="https://github.com/TTF04M200/TUYANG">github.com/TTF04M200/TUYANG ↗</a></address>
+        <div class="card ticks"><h3><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0 ↗</a></h3><p>署名-非商业性使用-相同方式共享 4.0</p><ul><li>允许学习与修改。</li><li>按项目发布要求，修改后分发必须公开完整源码，禁止闭源，并以相同协议共享。</li><li>必须保留原作者署名。</li><li>严禁任何商业用途。</li></ul></div>
+      </div>
+    </div>
+  </footer>
+  <div id="copy-status" class="toast" role="status"></div>
+</body>
+</html>
