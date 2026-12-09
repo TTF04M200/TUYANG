@@ -1,0 +1,42 @@
+{
+  "name": "tuyang-next",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "description": "TuYang Next — Photoshop 2025+ Photography AI Retouching UXP Plugin (Phase 1 Core)",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n webview,host \"vite\" \"node scripts/dev-uxp.mjs\"",
+    "dev:webview": "vite",
+    "build:webview": "vite build",
+    "build:host": "vite build --config vite.host.config.ts",
+    "build": "npm run build:webview && npm run build:host && node scripts/prepare-dist.mjs",
+    "build:e2e": "node scripts/build-e2e.mjs",
+    "build:release": "npm run build && tsx scripts/build-release.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "qa": "node scripts/qa-check.mjs",
+    "e2e:ps": "node scripts/e2e-ps-runner.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "jpeg-js": "^0.4.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}

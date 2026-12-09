@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+test-artifacts/
+legacy_ref/
+.stitch/
+*.log
+.DS_Store
+Thumbs.db

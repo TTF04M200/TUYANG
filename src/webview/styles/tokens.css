@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Saira';
+  src: url('../fonts/Saira-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ty-bg-0: #1e1e1e;
+  --ty-bg-1: #252525;
+  --ty-bg-2: #2d2d2d;
+  --ty-bg-3: #383838;
+  --ty-text-primary: #eaeaea;
+  --ty-text-secondary: #b0b0b0;
+  --ty-text-muted: #7e7e7e;
+  --ty-border-subtle: #383838;
+  --ty-border-strong: #4e4e4e;
+  --ty-accent: #d4a72c;
+  --ty-accent-dim: rgba(212, 167, 44, 0.14);
+  --ty-ok: #4ea86d;
+  --ty-err: #d95c5c;
+  --ty-radius: 2px;
+  accent-color: var(--ty-accent);
+  scrollbar-color: #555555 #1e1e1e;
+}
+
+[data-theme='pure-dark'] {
+  --ty-accent: #8f8f8f;
+  --ty-accent-dim: rgba(255, 255, 255, 0.08);
+  --ty-radius: 4px;
+}
+
+html,
+body {
+  background: var(--ty-bg-0);
+  color: var(--ty-text-primary);
+}
+
+input,
+select,
+textarea,
+button {
+  accent-color: var(--ty-accent);
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #555555;
+    border: 2px solid #1e1e1e;
+    border-radius: 5px;
+  }
+}

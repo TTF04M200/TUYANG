@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    {
+      "id": "upscale-real-skin",
+      "name": "Upscale | real skin",
+      "tag": "REAL SKIN",
+      "description": "写实高清放大与真实肤质纹理还原，仅需上传单张图像即可处理。",
+      "webappId": "1978523514938478593",
+      "imageNodeId": "auto",
+      "imageFieldName": "image",
+      "instanceType": "default",
+      "defaultEnableColorFix": true,
+      "defaultPreserveHighFreq": false,
+      "params": []
+    }
+  ]
+}

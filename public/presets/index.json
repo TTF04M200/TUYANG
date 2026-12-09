@@ -1,0 +1,19 @@
+{
+  "version": "tuyang-cosplay-film-portraits-73-20261120-v4",
+  "generatedAt": "2026-12-04T05:53:22.050Z",
+  "totalCount": 41,
+  "categories": [
+    {
+      "id": "portrait",
+      "label": "人像 · 面部与假发",
+      "file": "portrait-hair.json",
+      "count": 22
+    },
+    {
+      "id": "costume_props",
+      "label": "服装 · 道具与穿帮",
+      "file": "costume-props.json",
+      "count": 19
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TuYang Prove It"
+  short_description: "用单测、QA 红线和真 Photoshop 实机 E2E + 双截图验收插件改动"
+  default_prompt: "按 tuyang-prove-it 跑一遍实机测验，拿测试结果和截图交差："
